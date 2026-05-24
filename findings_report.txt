@@ -1,0 +1,283 @@
+========== WEB SERVER LOG FORENSICS REPORT ==========
+
+1) Top IPs by Number of Requests
+192.168.4.164: 7314 requests
+192.168.4.25: 6559 requests
+192.168.4.163: 3914 requests
+192.168.1.20: 62 requests
+
+2) Attack Summary
+SQL Injection: 1775
+Directory Traversal: 117
+XSS: 37
+Scanner Activity: 4588
+
+3) Suspicious IP Correlation
+
+IP: 192.168.4.25
+  - Possible Brute Force: 630
+  - SQL Injection: 277
+  - Directory Traversal: 117
+  - XSS: 12
+  - Scanner Activity: 43
+
+IP: 192.168.4.164
+  - Scanner Activity: 764
+  - Possible Brute Force: 2059
+  - SQL Injection: 1353
+  - XSS: 25
+
+IP: 192.168.4.163
+  - Scanner Activity: 3719
+  - Possible Brute Force: 1723
+  - SQL Injection: 145
+
+IP: 192.168.1.20
+  - Scanner Activity: 62
+
+4) Possible DDoS / Abnormal Behavior
+192.168.4.164: 7314 requests -> High request volume / possible DDoS-like behavior
+192.168.4.25: 6559 requests -> High request volume / possible DDoS-like behavior
+192.168.4.163: 3914 requests -> High request volume / possible DDoS-like behavior
+
+5) Sample Evidence
+
+--------------------------------
+File: acunetix.txt
+IP: 192.168.4.25
+Time: 22/Dec/2016:16:18:20 +0300
+Attack Type: SQL Injection
+Path: /templates/beez_20/css/personal.css
+Evidence Log: "192.168.4.25 - - [22/Dec/2016:16:18:20 +0300] "GET /templates/beez_20/css/personal.css HTTP/1.1" 200 4918 "http://192.168.4.161/?wvstest=javascript:domxssExecutionSink(1,%22'%5C%22%3E%3Cxsstag%3E()locxss%22)" "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.21 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.21""
+
+--------------------------------
+File: acunetix.txt
+IP: 192.168.4.25
+Time: 22/Dec/2016:16:20:01 +0300
+Attack Type: SQL Injection
+Path: /index.php/2-uncategorised/1--1'%20OR%202%2b196-196-1=0%2b0%2b0%2b1%20or%20'01Fg5alL'='
+Evidence Log: "192.168.4.25 - - [22/Dec/2016:16:20:01 +0300] "GET /index.php/2-uncategorised/1--1'%20OR%202%2b196-196-1=0%2b0%2b0%2b1%20or%20'01Fg5alL'=' HTTP/1.1" 200 3304 "http://192.168.4.161/DVWA" "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.21 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.21""
+
+--------------------------------
+File: acunetix.txt
+IP: 192.168.4.25
+Time: 22/Dec/2016:16:37:41 +0300
+Attack Type: Directory Traversal
+Path: /index.php/component/users/?task=/etc/passwd
+Evidence Log: "192.168.4.25 - - [22/Dec/2016:16:37:41 +0300] "POST /index.php/component/users/?task=/etc/passwd HTTP/1.1" 200 2767 "http://192.168.4.161/DVWA" "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.21 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.21""
+
+--------------------------------
+File: acunetix.txt
+IP: 192.168.4.25
+Time: 22/Dec/2016:16:18:19 +0300
+Attack Type: SQL Injection
+Path: /media/system/js/mootools-more.js
+Evidence Log: "192.168.4.25 - - [22/Dec/2016:16:18:19 +0300] "GET /media/system/js/mootools-more.js HTTP/1.1" 200 68451 "http://192.168.4.161/index.php/component/users/?wvstest=javascript:domxssExecutionSink(1,%22'%5C%22%3E%3Cxsstag%3E()locxss%22)&view=reset" "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.21 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.21""
+
+--------------------------------
+File: acunetix.txt
+IP: 192.168.4.25
+Time: 22/Dec/2016:16:18:27 +0300
+Attack Type: SQL Injection
+Path: /templates/beez_20/css/print.css
+Evidence Log: "192.168.4.25 - - [22/Dec/2016:16:18:27 +0300] "GET /templates/beez_20/css/print.css HTTP/1.1" 200 2149 "http://192.168.4.161/index.php/component/users/?wvstest=javascript:domxssExecutionSink(1,%22'%5C%22%3E%3Cxsstag%3E()locxss%22)" "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.21 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.21""
+
+--------------------------------
+File: acunetix.txt
+IP: 192.168.4.25
+Time: 22/Dec/2016:16:36:26 +0300
+Attack Type: SQL Injection
+Path: /index.php/component/search/?ordering=newest&searchphrase=any&searchword=%f0''%f0\"\"
+Evidence Log: "192.168.4.25 - - [22/Dec/2016:16:36:26 +0300] "GET /index.php/component/search/?ordering=newest&searchphrase=any&searchword=%f0''%f0\"\" HTTP/1.1" 200 3148 "http://192.168.4.161/DVWA" "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.21 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.21""
+
+--------------------------------
+File: acunetix.txt
+IP: 192.168.4.25
+Time: 22/Dec/2016:16:18:26 +0300
+Attack Type: SQL Injection
+Path: /media/system/js/caption.js
+Evidence Log: "192.168.4.25 - - [22/Dec/2016:16:18:26 +0300] "GET /media/system/js/caption.js HTTP/1.1" 200 751 "http://192.168.4.161/index.php/component/content/?wvstest=javascript:domxssExecutionSink(1,%22'%5C%22%3E%3Cxsstag%3E()locxss%22)" "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.21 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.21""
+
+--------------------------------
+File: acunetix.txt
+IP: 192.168.4.25
+Time: 22/Dec/2016:16:37:18 +0300
+Attack Type: SQL Injection
+Path: /index.php/2-uncategorised/1-testsayfasi?page=&print=-1;%20waitfor%20delay%20'0:0:6'%20--%20&tmpl=component
+Evidence Log: "192.168.4.25 - - [22/Dec/2016:16:37:18 +0300] "GET /index.php/2-uncategorised/1-testsayfasi?page=&print=-1;%20waitfor%20delay%20'0:0:6'%20--%20&tmpl=component HTTP/1.1" 200 1525 "http://192.168.4.161/DVWA" "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.21 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.21""
+
+--------------------------------
+File: acunetix.txt
+IP: 192.168.4.25
+Time: 22/Dec/2016:16:34:00 +0300
+Attack Type: SQL Injection
+Path: /index.php/component/search/?ordering=popular&searchphrase=12345'\"\\'\\\");|]*%00{%0d%0a<%00>%bf%27'\xf0\x9f\x92\xa9&searchword=
+Evidence Log: "192.168.4.25 - - [22/Dec/2016:16:34:00 +0300] "GET /index.php/component/search/?ordering=popular&searchphrase=12345'\"\\'\\\");|]*%00{%0d%0a<%00>%bf%27'\xf0\x9f\x92\xa9&searchword= HTTP/1.1" 200 3104 "http://192.168.4.161/DVWA" "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.21 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.21""
+
+--------------------------------
+File: acunetix.txt
+IP: 192.168.4.25
+Time: 22/Dec/2016:16:36:08 +0300
+Attack Type: SQL Injection
+Path: /DVWA/vulnerabilities/fi?page='\"()%26%25<acx><ScRiPt%20>H5NJ(9347)</ScRiPt>
+Evidence Log: "192.168.4.25 - - [22/Dec/2016:16:36:08 +0300] "GET /DVWA/vulnerabilities/fi?page='\"()%26%25<acx><ScRiPt%20>H5NJ(9347)</ScRiPt> HTTP/1.1" 301 736 "http://192.168.4.161/DVWA" "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.21 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.21""
+
+--------------------------------
+File: acunetix.txt
+IP: 192.168.4.25
+Time: 22/Dec/2016:16:19:12 +0300
+Attack Type: XSS
+Path: /index.php/component/content/?format=feed&type=atom&view=featured<body%20onload=p3oZ(9741)>
+Evidence Log: "192.168.4.25 - - [22/Dec/2016:16:19:12 +0300] "GET /index.php/component/content/?format=feed&type=atom&view=featured<body%20onload=p3oZ(9741)> HTTP/1.1" 500 2089 "http://192.168.4.161/DVWA" "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.21 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.21""
+
+--------------------------------
+File: acunetix.txt
+IP: 192.168.4.25
+Time: 22/Dec/2016:16:38:29 +0300
+Attack Type: SQL Injection
+Path: /index.php/component/search/?searchword=ul.menu\"sTYLe='acu:Expre/**/SSion(kzsy(9157))'bad=\"&ordering=popular&searchphrase=any&areas[0]=weblinks
+Evidence Log: "192.168.4.25 - - [22/Dec/2016:16:38:29 +0300] "GET /index.php/component/search/?searchword=ul.menu\"sTYLe='acu:Expre/**/SSion(kzsy(9157))'bad=\"&ordering=popular&searchphrase=any&areas[0]=weblinks HTTP/1.1" 200 3323 "http://192.168.4.161/DVWA" "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.21 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.21""
+
+--------------------------------
+File: acunetix.txt
+IP: 192.168.4.25
+Time: 22/Dec/2016:16:36:48 +0300
+Attack Type: SQL Injection
+Path: /index.php/component/users/?task=1'\"
+Evidence Log: "192.168.4.25 - - [22/Dec/2016:16:36:48 +0300] "POST /index.php/component/users/?task=1'\" HTTP/1.1" 200 2736 "http://192.168.4.161/DVWA" "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.21 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.21""
+
+--------------------------------
+File: acunetix.txt
+IP: 192.168.4.25
+Time: 22/Dec/2016:16:31:13 +0300
+Attack Type: SQL Injection
+Path: /index.php/component/search/?searchword=ul.menu\"sTYLe='acu:Expre/**/SSion(kzsy(9807))'bad=\"&ordering=newest&searchphrase=all&areas[0]=categories
+Evidence Log: "192.168.4.25 - - [22/Dec/2016:16:31:13 +0300] "GET /index.php/component/search/?searchword=ul.menu\"sTYLe='acu:Expre/**/SSion(kzsy(9807))'bad=\"&ordering=newest&searchphrase=all&areas[0]=categories HTTP/1.1" 200 3324 "http://192.168.4.161/DVWA" "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.21 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.21""
+
+--------------------------------
+File: acunetix.txt
+IP: 192.168.4.25
+Time: 22/Dec/2016:16:36:02 +0300
+Attack Type: Directory Traversal
+Path: /DVWA/vulnerabilities/fi/?page=/etc/passwd
+Evidence Log: "192.168.4.25 - - [22/Dec/2016:16:36:02 +0300] "GET /DVWA/vulnerabilities/fi/?page=/etc/passwd HTTP/1.1" 302 390 "-" "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.21 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.21""
+
+--------------------------------
+File: acunetix.txt
+IP: 192.168.4.25
+Time: 22/Dec/2016:16:19:05 +0300
+Attack Type: Scanner Activity
+Path: /index.php/component/content/?format=feed&type=\";print(md5(acunetix_wvs_security_test));%24a=\"&view=featured
+Evidence Log: "192.168.4.25 - - [22/Dec/2016:16:19:05 +0300] "GET /index.php/component/content/?format=feed&type=\";print(md5(acunetix_wvs_security_test));%24a=\"&view=featured HTTP/1.1" 500 1983 "-" "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.21 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.21""
+
+--------------------------------
+File: acunetix.txt
+IP: 192.168.4.25
+Time: 22/Dec/2016:16:39:44 +0300
+Attack Type: SQL Injection
+Path: /index.php/component/'%2bresponse.write(9643611*9133510)%2b'/article/2-uncategorised/1-testsayfasi
+Evidence Log: "192.168.4.25 - - [22/Dec/2016:16:39:44 +0300] "GET /index.php/component/'%2bresponse.write(9643611*9133510)%2b'/article/2-uncategorised/1-testsayfasi HTTP/1.1" 404 3990 "-" "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.21 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.21""
+
+--------------------------------
+File: acunetix.txt
+IP: 192.168.4.25
+Time: 22/Dec/2016:16:40:20 +0300
+Attack Type: SQL Injection
+Path: /index.php/component/content/article/2-';print(md5(acunetix_wvs_security_test));%24a='/1-testsayfasi
+Evidence Log: "192.168.4.25 - - [22/Dec/2016:16:40:20 +0300] "GET /index.php/component/content/article/2-';print(md5(acunetix_wvs_security_test));%24a='/1-testsayfasi HTTP/1.1" 200 3263 "-" "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.21 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.21""
+
+--------------------------------
+File: acunetix.txt
+IP: 192.168.4.25
+Time: 22/Dec/2016:16:30:43 +0300
+Attack Type: SQL Injection
+Path: /index.php?format=feed&type=<!--
+Evidence Log: "192.168.4.25 - - [22/Dec/2016:16:30:43 +0300] "GET /index.php?format=feed&type=<!-- HTTP/1.1" 500 1983 "-" "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.21 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.21""
+
+--------------------------------
+File: acunetix.txt
+IP: 192.168.4.25
+Time: 22/Dec/2016:16:19:19 +0300
+Attack Type: Scanner Activity
+Path: /index.php/component/;print(md5(acunetix_wvs_security_test));/category/2-uncategorised
+Evidence Log: "192.168.4.25 - - [22/Dec/2016:16:19:19 +0300] "GET /index.php/component/;print(md5(acunetix_wvs_security_test));/category/2-uncategorised HTTP/1.1" 404 3990 "-" "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.21 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.21""
+
+--------------------------------
+File: acunetix.txt
+IP: 192.168.4.25
+Time: 22/Dec/2016:16:31:06 +0300
+Attack Type: SQL Injection
+Path: /index.php/-1%20OR%202%2b394-394-1=0%2b0%2b0%2b1%20--%20/users/
+Evidence Log: "192.168.4.25 - - [22/Dec/2016:16:31:06 +0300] "GET /index.php/-1%20OR%202%2b394-394-1=0%2b0%2b0%2b1%20--%20/users/ HTTP/1.1" 404 3995 "http://192.168.4.161/DVWA" "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.21 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.21""
+
+--------------------------------
+File: acunetix.txt
+IP: 192.168.4.25
+Time: 22/Dec/2016:16:19:37 +0300
+Attack Type: SQL Injection
+Path: /index.php/288'-uncategorised/1-testsayfasi
+Evidence Log: "192.168.4.25 - - [22/Dec/2016:16:19:37 +0300] "GET /index.php/288'-uncategorised/1-testsayfasi HTTP/1.1" 200 3280 "http://192.168.4.161/DVWA" "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.21 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.21""
+
+--------------------------------
+File: acunetix.txt
+IP: 192.168.4.25
+Time: 22/Dec/2016:16:39:46 +0300
+Attack Type: SQL Injection
+Path: /-1\"%20OR%203%2b319-319-1=0%2b0%2b0%2b1%20--%20/component/content/article/2-uncategorised/1-testsayfasi
+Evidence Log: "192.168.4.25 - - [22/Dec/2016:16:39:46 +0300] "GET /-1\"%20OR%203%2b319-319-1=0%2b0%2b0%2b1%20--%20/component/content/article/2-uncategorised/1-testsayfasi HTTP/1.1" 404 582 "http://192.168.4.161/DVWA" "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.21 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.21""
+
+--------------------------------
+File: acunetix.txt
+IP: 192.168.4.25
+Time: 22/Dec/2016:16:33:39 +0300
+Attack Type: Directory Traversal
+Path: /index.php/component/search/?ordering=../../../../../../../../../../etc/passwd&searchphrase=all&searchword=
+Evidence Log: "192.168.4.25 - - [22/Dec/2016:16:33:39 +0300] "GET /index.php/component/search/?ordering=../../../../../../../../../../etc/passwd&searchphrase=all&searchword= HTTP/1.1" 200 3116 "http://192.168.4.161/DVWA" "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.21 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.21""
+
+--------------------------------
+File: acunetix.txt
+IP: 192.168.4.25
+Time: 22/Dec/2016:16:19:12 +0300
+Attack Type: XSS
+Path: /index.php/component/content/?format=feed&type=atom&view=featured<body%20onload=p3oZ(9741)>
+Evidence Log: "192.168.4.25 - - [22/Dec/2016:16:19:12 +0300] "GET /index.php/component/content/?format=feed&type=atom&view=featured<body%20onload=p3oZ(9741)> HTTP/1.1" 500 2089 "http://192.168.4.161/DVWA" "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.21 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.21""
+
+--------------------------------
+File: acunetix.txt
+IP: 192.168.4.25
+Time: 22/Dec/2016:16:40:12 +0300
+Attack Type: Scanner Activity
+Path: /index.php/;print(md5(acunetix_wvs_security_test));/content/article/2-uncategorised/1-testsayfasi
+Evidence Log: "192.168.4.25 - - [22/Dec/2016:16:40:12 +0300] "GET /index.php/;print(md5(acunetix_wvs_security_test));/content/article/2-uncategorised/1-testsayfasi HTTP/1.1" 200 3310 "-" "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.21 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.21""
+
+--------------------------------
+File: acunetix.txt
+IP: 192.168.4.25
+Time: 22/Dec/2016:16:36:08 +0300
+Attack Type: SQL Injection
+Path: /index.php/component/search/?ordering=oldest&searchphrase=all&searchword=%bf'%bf\"
+Evidence Log: "192.168.4.25 - - [22/Dec/2016:16:36:08 +0300] "GET /index.php/component/search/?ordering=oldest&searchphrase=all&searchword=%bf'%bf\" HTTP/1.1" 200 3142 "http://192.168.4.161/DVWA" "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.21 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.21""
+
+--------------------------------
+File: acunetix.txt
+IP: 192.168.4.25
+Time: 22/Dec/2016:16:28:11 +0300
+Attack Type: SQL Injection
+Path: /index.php/component/users/?view=8OWgL7fS';%20waitfor%20delay%20'0:0:2'%20--%20
+Evidence Log: "192.168.4.25 - - [22/Dec/2016:16:28:11 +0300] "GET /index.php/component/users/?view=8OWgL7fS';%20waitfor%20delay%20'0:0:2'%20--%20 HTTP/1.1" 500 2083 "http://192.168.4.161/DVWA" "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.21 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.21""
+
+--------------------------------
+File: acunetix.txt
+IP: 192.168.4.25
+Time: 22/Dec/2016:16:19:10 +0300
+Attack Type: Directory Traversal
+Path: /index.php/component/content/?format=feed&type=atom&view=../.../.././../.../.././../.../.././../.../.././../.../.././../.../.././etc/passwd
+Evidence Log: "192.168.4.25 - - [22/Dec/2016:16:19:10 +0300] "GET /index.php/component/content/?format=feed&type=atom&view=../.../.././../.../.././../.../.././../.../.././../.../.././../.../.././etc/passwd HTTP/1.1" 500 2055 "http://192.168.4.161/DVWA" "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.21 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.21""
+
+--------------------------------
+File: acunetix.txt
+IP: 192.168.4.25
+Time: 22/Dec/2016:16:19:23 +0300
+Attack Type: SQL Injection
+Path: /%26nslookup%20OENbNEQG%26'%5c\"`0%26nslookup%20OENbNEQG%26`'/2-uncategorised/1-testsayfasi
+Evidence Log: "192.168.4.25 - - [22/Dec/2016:16:19:23 +0300] "GET /%26nslookup%20OENbNEQG%26'%5c\"`0%26nslookup%20OENbNEQG%26`'/2-uncategorised/1-testsayfasi HTTP/1.1" 404 587 "-" "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.21 (KHTML, like Gecko) Chrome/41.0.2228.0 Safari/537.21""
